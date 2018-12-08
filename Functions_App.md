@@ -70,6 +70,11 @@ returnAppCreate = Misskey.create_app("misskey.xyz", "Misskey.py_App", "Misskey.p
 ### appSecret
 アプリシークレットキーです。アプリ作成時に控えたキーを代入します。
 
+## 返り値
+APIの結果がそのまま返ります。
+
+"url"キーをウェブブラウザで開きます。"token"はアクセストークンを発行するときに必要になります。
+
 ## 使用例
 ```python3
 returnAppToken = Misskey.auth_session_generate("misskey.xyz", "abcABC123...")
