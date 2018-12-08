@@ -29,11 +29,11 @@ from Misskey import Misskey
 アプリキーを作成する関数もこのライブラリに搭載されています。
 
 ```python3
-appCreate = Misskey.create_app("misskey.xyz", "アプリ名", "説明", ['account-read', 'account-write', 'note-read', 'note-write', 'reaction-read', 'reaction-write', 'following-read', 'following-write', 'drive-read', 'drive-write'], None)
+appCreate = Misskey.create_app("misskey.xyz", "アプリ名", "説明", Permission, None)
 ```
-create_appの引数は、左から順に、インスタンスアドレス、アプリ名、説明、権限、コールバックURL(コールバックURLは省略可能)です。
+create_appの引数は、左から順に、インスタンスアドレス、アプリ名、説明、権限(省略可能、省略した場合はデフォルトの権限セットが適用されます)、コールバックURL(コールバックURLは省略可能)です。
 
-権限についてはlist型で記載する必要があります。以下の権限を設定をしておけばほとんどのAPIは操作できるでしょう。
+権限についてはlist型で記載する必要があります。以下は使用される権限です。またデフォルトの権限セットです。
 
 ```python3
 [
@@ -54,6 +54,8 @@ create_appの引数は、左から順に、インスタンスアドレス、ア�
   'favorite-write',
   'messaging-read',
   'messaging-write',
+  'account/read',
+  'account/write',
   'vote-read',
   'vote-write'
 ]
@@ -119,7 +121,7 @@ Misskeyのオブジェクト作成時に自動的に入力したインスタン�
 result = misskey.notes_create("Misskey.pyで投稿！GLHF！")
 ```
 
-うまく行けば変数にその投稿したdict化した生データが返ります。ウェブでも投稿されているかぜひ見てみましょう。
+うまく行けば変数にその投稿したdict化したAPIレスポンスが返ります。ウェブでも投稿されているかぜひ見てみましょう。
 
 うまく行かない場合は```MisskeyPermissionException```(```Misskey.Exceptions.MisskeyPermissionException```)や```MisskeyResponseException```(```Misskey.Exceptions.MisskeyResponseException```)がraiseされます。
 
