@@ -1,6 +1,7 @@
-# create_app
+# *create_app*
+アプリを作成します。作成されたアプリはそのインスタンスでのみ使用できます。
+
 ## 引数
-※引数登録順
 
 ### instanceAddress
 インスタンスアドレス。Misskeyが使用されているインスタンスを入力します。
@@ -56,4 +57,20 @@ APIの結果がそのまま返ります。
 ## 使用例
 ```python3
 returnAppCreate = Misskey.create_app("misskey.xyz", "Misskey.py_App", "Misskey.py is the Python Library.")
+```
+
+# *auth_session_generate*
+アプリをユーザーに認証するためのトークンとURLを発行します。
+
+## 引数
+
+### instanceAddress
+インスタンスアドレスです。アプリ作成時に使用したアドレスにしてください。
+
+### appSecret
+アプリシークレットキーです。アプリ作成時に控えたキーを代入します。
+
+## 使用例
+```python3
+returnAppToken = Misskey.auth_session_generate("misskey.xyz", "abcABC123...")
 ```
