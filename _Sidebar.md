@@ -6,6 +6,7 @@
 ## 関数説明
 - [アプリ関連](Functions_App)
 - [投稿関連](Functions_Notes)
+- [ドライブ関連](Functions_Drives)
 - [ストリーミング関連](Functions_Streaming)
 - [その他](Functions_Other)
 # その他
